@@ -24,7 +24,7 @@ export default function TaskModal({ task, categories, onSave, onDelete, onClose 
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 safe-bottom max-h-[92vh] overflow-y-auto"
+        className="w-full sm:max-w-md land:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 land:p-4 safe-bottom max-h-[92vh] land:max-h-[96dvh] overflow-y-auto"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden" />
         <div className="flex items-center justify-between mb-4">

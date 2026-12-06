@@ -54,7 +54,7 @@ export function TaskCard({ task, onOpen, onToggle, draggable = true }) {
           {task.category && <span style={{ color }}>{task.category}</span>}
         </p>
       </button>
-      <span className={`hidden sm:inline text-[10px] px-2 py-0.5 rounded-full font-medium ${s.badge}`}>{s.label}</span>
+      <span className={`hidden sm:inline land:hidden text-[10px] px-2 py-0.5 rounded-full font-medium ${s.badge}`}>{s.label}</span>
     </div>
   )
 }

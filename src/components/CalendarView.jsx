@@ -22,10 +22,10 @@ function MonthCell({ day, inMonth, selected, tasks, onSelect, onOpen }) {
     <div
       ref={setNodeRef}
       onClick={() => onSelect(day)}
-      className={`min-h-[64px] sm:min-h-[104px] p-1 sm:p-1.5 border-b border-r border-slate-100 cursor-pointer transition-colors
+      className={`min-h-[64px] sm:min-h-[104px] land:min-h-[42px] land:p-0.5 p-1 sm:p-1.5 border-b border-r border-slate-100 cursor-pointer transition-colors
         ${inMonth ? 'bg-white' : 'bg-slate-50/70'} ${isOver ? '!bg-indigo-50 ring-2 ring-inset ring-indigo-300' : ''} ${selected ? 'bg-indigo-50/60' : ''}`}
     >
-      <div className="flex justify-center sm:justify-start mb-1">
+      <div className="flex justify-center sm:justify-start land:justify-center mb-1 land:mb-0.5">
         <span
           className={`text-xs sm:text-sm h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center rounded-full font-medium
             ${today ? 'bg-indigo-600 text-white' : selected ? 'ring-2 ring-indigo-500 text-indigo-700' : inMonth ? 'text-slate-700' : 'text-slate-300'}`}
@@ -34,14 +34,14 @@ function MonthCell({ day, inMonth, selected, tasks, onSelect, onOpen }) {
         </span>
       </div>
       {/* Mobile : pastilles */}
-      <div className="flex flex-wrap justify-center gap-0.5 sm:hidden">
+      <div className="flex flex-wrap justify-center gap-0.5 sm:hidden land:flex">
         {tasks.slice(0, 4).map((t) => (
           <span key={t.id} className={`h-1.5 w-1.5 rounded-full ${t.status === 'done' ? 'opacity-40' : ''}`} style={{ background: categoryColor(t.category) }} />
         ))}
         {tasks.length > 4 && <span className="text-[9px] leading-none text-slate-400">+{tasks.length - 4}</span>}
       </div>
       {/* Tablette / ordinateur : puces déplaçables */}
-      <div className="hidden sm:flex flex-col gap-0.5">
+      <div className="hidden sm:flex land:hidden flex-col gap-0.5">
         {tasks.slice(0, 3).map((t) => <TaskChip key={t.id} task={t} onOpen={onOpen} />)}
         {tasks.length > 3 && <span className="text-[11px] text-slate-400 pl-1">+{tasks.length - 3} autre(s)</span>}
       </div>
@@ -55,7 +55,7 @@ function WeekDay({ day, tasks, onOpen, onToggle, onAdd }) {
   return (
     <div
       ref={setNodeRef}
-      className={`rounded-2xl p-2 md:min-h-[420px] transition-colors ${isOver ? 'bg-indigo-50 ring-2 ring-indigo-300' : today ? 'bg-indigo-50/50' : 'bg-white'} border border-slate-200`}
+      className={`rounded-2xl p-2 md:min-h-[420px] land:min-h-0 land:min-w-[210px] land:w-[210px] land:shrink-0 land:snap-start land:max-h-[calc(100dvh-112px)] land:overflow-y-auto transition-colors ${isOver ? 'bg-indigo-50 ring-2 ring-indigo-300' : today ? 'bg-indigo-50/50' : 'bg-white'} border border-slate-200`}
     >
       <div className="flex items-center justify-between mb-2 px-1">
         <div className="flex items-baseline gap-1.5 md:flex-col md:gap-0">
@@ -76,10 +76,9 @@ function WeekDay({ day, tasks, onOpen, onToggle, onAdd }) {
   )
 }
 
-export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle }) {
+export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, selected, setSelected }) {
   const [mode, setMode] = useState('month')
   const [cursor, setCursor] = useState(new Date())
-  const [selected, setSelected] = useState(new Date())
   const [dragging, setDragging] = useState(null)
 
   const sensors = useSensors(
@@ -124,7 +123,7 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle })
       onDragEnd={handleDragEnd}
       onDragCancel={() => setDragging(null)}
     >
-      <div className="flex items-center justify-between gap-2 mb-3">
+      <div className="flex items-center justify-between gap-2 mb-3 land:mb-2">
         <div className="flex items-center gap-1">
           <button onClick={() => move(-1)} className="p-2 rounded-full hover:bg-white text-slate-600" aria-label="Précédent"><ChevronLeft size={20} /></button>
           <button onClick={() => move(1)} className="p-2 rounded-full hover:bg-white text-slate-600" aria-label="Suivant"><ChevronRight size={20} /></button>
@@ -152,7 +151,7 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle })
       </div>
 
       {mode === 'month' ? (
-        <>
+        <div className="land:grid land:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] land:gap-4 land:items-start">
           <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm">
             <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200">
               {WEEKDAYS.map((d) => <div key={d} className="text-[11px] sm:text-xs font-medium text-slate-500 text-center py-2">{d}</div>)}
@@ -172,10 +171,10 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle })
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-4 land:mt-0 land:max-h-[calc(100dvh-112px)] land:overflow-y-auto land:pr-1">
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-semibold text-slate-800 capitalize">{format(selected, 'EEEE d MMMM', { locale: fr })}</h3>
-              <button onClick={() => onAdd(key(selected))} className="flex items-center gap-1 text-sm text-indigo-600 font-medium px-3 py-1.5 rounded-full hover:bg-indigo-50">
+              <button onClick={() => onAdd(key(selected))} className="hidden md:flex land:flex items-center gap-1 text-sm text-indigo-600 font-medium px-3 py-1.5 rounded-full hover:bg-indigo-50">
                 <Plus size={16} /> Ajouter
               </button>
             </div>
@@ -187,13 +186,13 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle })
                 </p>
               )}
             </div>
-            <p className="text-xs text-slate-400 mt-3 text-center">
+            <p className="text-xs text-slate-400 mt-3 text-center px-16 md:px-0 land:hidden">
               Astuce : maintenez une tâche (poignée ⋮⋮) puis glissez-la sur un autre jour pour la déplacer.
             </p>
           </div>
-        </>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-7 gap-2">
+        <div className="grid grid-cols-1 md:grid-cols-7 gap-2 land:flex land:overflow-x-auto land:snap-x land:pb-1">
           {days.map((d) => (
             <WeekDay key={key(d)} day={d} tasks={byDay[key(d)] || []} onOpen={onOpen} onToggle={onToggle} onAdd={onAdd} />
           ))}

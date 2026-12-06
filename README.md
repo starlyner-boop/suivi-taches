@@ -37,7 +37,7 @@ En ligne : https://starlyner-boop.github.io/suivi-taches/
 
 L'APK (onglet *Releases* du dépôt) est une **Trusted Web Activity** : une vraie appli Android
 qui ouvre ce site via Chrome. La connexion Google fonctionne donc comme dans le navigateur.
-Installation : télécharger `suivi-taches-v1.0.0.apk` sur le téléphone, l'ouvrir, autoriser
+Installation : télécharger le fichier `.apk` de la dernière release sur le téléphone, l'ouvrir, autoriser
 « Installer des applis inconnues » pour Chrome/Fichiers si Android le demande.
 
 **Barre d'adresse en haut de l'appli ?** C'est normal tant que le domaine n'est pas « vérifié ».

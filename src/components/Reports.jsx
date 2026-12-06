@@ -125,7 +125,7 @@ export default function Reports({ tasks }) {
 
   const statusBars = (radiusTop) =>
     STATUSES.map((s, i) => (
-      <Bar key={s.id} dataKey={s.id} name={s.label} stackId="a" fill={s.color} stroke="#fff" strokeWidth={2}
+      <Bar isAnimationActive={false} key={s.id} dataKey={s.id} name={s.label} stackId="a" fill={s.color} stroke="#fff" strokeWidth={2}
         radius={i === STATUSES.length - 1 ? radiusTop : [0, 0, 0, 0]} maxBarSize={36} />
     ))
 
@@ -136,7 +136,7 @@ export default function Reports({ tasks }) {
         <Seg value={period} set={setPeriod} options={PERIODS.map((p) => [p.id, p.label])} />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 land:grid-cols-4 gap-3">
         <Tile icon={ListTodo} label="Tâches" value={total} tone="text-indigo-500" />
         <Tile icon={CheckCircle2} label="Taux d’achèvement" value={`${rate} %`} sub={`${counts.done} traitée(s)`} tone="text-emerald-600" />
         <Tile icon={CircleDot} label="En cours" value={counts.doing} tone="text-amber-600" />
@@ -148,20 +148,20 @@ export default function Reports({ tasks }) {
           Aucune tâche sur cette période. Ajoutez-en depuis le calendrier !
         </p>
       ) : (
-        <div className="grid lg:grid-cols-2 gap-4">
+        <div className="grid lg:grid-cols-2 land:grid-cols-2 gap-4">
           <Card title="Répartition par statut">
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <div className="relative h-52 w-52 shrink-0">
+              <div className="relative h-52 w-52 land:h-32 land:w-32 shrink-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie data={pieData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke="#fff" strokeWidth={2} cornerRadius={4}>
+                    <Pie isAnimationActive={false} data={pieData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke="#fff" strokeWidth={2} cornerRadius={4}>
                       {pieData.map((d) => <Cell key={d.name} fill={d.fill} />)}
                     </Pie>
                     <Tooltip content={<TooltipBox />} />
                   </PieChart>
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-3xl font-bold text-slate-900">{rate}%</span>
+                  <span className="text-3xl land:text-2xl font-bold text-slate-900">{rate}%</span>
                   <span className="text-xs text-slate-500">achevé</span>
                 </div>
               </div>
@@ -169,9 +169,9 @@ export default function Reports({ tasks }) {
                 {STATUSES.map((s) => (
                   <li key={s.id} className="flex items-center gap-3 text-sm">
                     <span className="h-3 w-3 rounded-sm" style={{ background: s.color }} />
-                    <span className="flex-1 text-slate-700">{s.label}</span>
+                    <span className="flex-1 text-slate-700 whitespace-nowrap">{s.label}</span>
                     <span className="font-semibold text-slate-900">{counts[s.id]}</span>
-                    <span className="w-12 text-right text-slate-500">{total ? Math.round((counts[s.id] / total) * 100) : 0} %</span>
+                    <span className="w-12 land:w-10 text-right text-slate-500">{total ? Math.round((counts[s.id] / total) * 100) : 0} %</span>
                   </li>
                 ))}
               </ul>
@@ -229,7 +229,7 @@ export default function Reports({ tasks }) {
           </div>
         ) : (
           <>
-            <div className="h-64">
+            <div className="h-64 land:h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={evolution} margin={{ left: -20, right: 4 }}>
                   <CartesianGrid vertical={false} stroke="#f1f5f9" />

@@ -23,6 +23,7 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState(null)
   const [catFilter, setCatFilter] = useState(null)
+  const [selectedDate, setSelectedDate] = useState(new Date())
   const timer = useRef()
 
   const notify = useCallback((msg, type = 'success') => {
@@ -46,7 +47,7 @@ export default function App() {
 
   return (
     <div className="min-h-full flex flex-col">
-      <header className="sticky top-0 z-30 bg-slate-50/85 backdrop-blur border-b border-slate-200/70">
+      <header className="land:hidden sticky top-0 z-30 bg-slate-50/85 backdrop-blur border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center gap-3">
           <div className="flex items-center gap-2 font-bold text-slate-900">
             <span className="h-8 w-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center"><CheckSquare size={18} /></span>
@@ -59,17 +60,17 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <button onClick={() => openNew()} className="ml-auto hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-600/20">
+          <button onClick={() => openNew(format(selectedDate, 'yyyy-MM-dd'))} className="ml-auto hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 shadow-lg shadow-indigo-600/20">
             <Plus size={16} /> Nouvelle tâche
           </button>
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 pb-28 md:pb-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-4 pb-28 md:pb-8 land:max-w-none land:pl-[6.5rem] land:pr-4 land:py-3 land:pb-3">
         {tab === 'calendar' && (
           <>
-            <div className="flex flex-col gap-2 mb-4">
-              <label className="flex items-center gap-2 bg-white rounded-2xl border border-slate-200 px-3 py-2">
+            <div className="flex flex-col gap-2 mb-4 land:flex-row land:items-center land:mb-2">
+              <label className="flex items-center gap-2 bg-white rounded-2xl border border-slate-200 px-3 py-2 land:w-56 land:shrink-0 land:py-1.5">
                 <Search size={16} className="text-slate-400" />
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher une tâche…" className="flex-1 outline-none text-sm bg-transparent" />
                 {query && <button onClick={() => setQuery('')}><X size={16} className="text-slate-400" /></button>}
@@ -97,6 +98,8 @@ export default function App() {
               onAdd={openNew}
               onMove={(id, date) => { patchTask(id, { date }); notify('Tâche déplacée') }}
               onToggle={(t) => patchTask(t.id, { status: nextStatus(t.status) })}
+              selected={selectedDate}
+              setSelected={setSelectedDate}
             />
           </>
         )}
@@ -106,11 +109,11 @@ export default function App() {
 
       {/* Bouton flottant + barre de navigation mobile */}
       {tab === 'calendar' && (
-        <button onClick={() => openNew()} className="md:hidden fixed right-5 bottom-24 z-30 h-14 w-14 rounded-2xl bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center active:scale-95 transition" aria-label="Nouvelle tâche">
+        <button onClick={() => openNew(format(selectedDate, 'yyyy-MM-dd'))} className="md:hidden land:hidden fixed right-5 bottom-24 z-30 h-14 w-14 rounded-2xl bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 flex items-center justify-center active:scale-95 transition" aria-label="Nouvelle tâche">
           <Plus size={26} />
         </button>
       )}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom">
+      <nav className="md:hidden land:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 safe-bottom">
         <div className="grid grid-cols-3">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setTab(id)} className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] ${tab === id ? 'text-indigo-600 font-semibold' : 'text-slate-500'}`}>
@@ -119,6 +122,20 @@ export default function App() {
             </button>
           ))}
         </div>
+      </nav>
+
+      {/* Rail de navigation latéral (paysage) */}
+      <nav className="hidden land:flex fixed left-0 inset-y-0 z-30 w-[5.5rem] flex-col items-center gap-1 py-3 bg-white border-r border-slate-200">
+        <span className="h-10 w-10 mb-2 rounded-2xl bg-indigo-600 text-white flex items-center justify-center"><CheckSquare size={20} /></span>
+        {TABS.map(({ id, label, icon: Icon }) => (
+          <button key={id} onClick={() => setTab(id)} className={`flex flex-col items-center gap-0.5 w-full py-1.5 text-[10px] ${tab === id ? 'text-indigo-600 font-semibold' : 'text-slate-500'}`}>
+            <span className={`px-3 py-1 rounded-full ${tab === id ? 'bg-indigo-100' : ''}`}><Icon size={20} /></span>
+            {label}
+          </button>
+        ))}
+        <button onClick={() => openNew(format(selectedDate, 'yyyy-MM-dd'))} className="mt-auto h-12 w-12 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 flex items-center justify-center active:scale-95" aria-label="Nouvelle tâche">
+          <Plus size={24} />
+        </button>
       </nav>
 
       {editing && (

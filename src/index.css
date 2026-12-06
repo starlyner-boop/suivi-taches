@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Paysage sur téléphone / console portable (ex. Odin 2 : ~834×470) */
+@custom-variant land (@media (orientation: landscape) and (max-height: 600px));
+
 html, body, #root { height: 100%; }
 body { overflow-x: hidden; }
 body {
