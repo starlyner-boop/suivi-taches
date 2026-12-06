@@ -31,6 +31,30 @@ Pousser le projet sur GitHub, puis publier le contenu de `dist` (ex. avec l'acti
 2. Menu ⋮ → **Ajouter à l'écran d'accueil** / **Installer l'application**.
 3. L'icône « Tâches » apparaît : l'application s'ouvre en plein écran, même hors connexion.
 
+## Application Android (APK)
+
+En ligne : https://starlyner-boop.github.io/suivi-taches/
+
+L'APK (onglet *Releases* du dépôt) est une **Trusted Web Activity** : une vraie appli Android
+qui ouvre ce site via Chrome. La connexion Google fonctionne donc comme dans le navigateur.
+Installation : télécharger `suivi-taches-v1.0.0.apk` sur le téléphone, l'ouvrir, autoriser
+« Installer des applis inconnues » pour Chrome/Fichiers si Android le demande.
+
+**Barre d'adresse en haut de l'appli ?** C'est normal tant que le domaine n'est pas « vérifié ».
+Pour un plein écran, il faut publier `/.well-known/assetlinks.json` à la racine de
+`starlyner-boop.github.io` (dépôt `starlyner-boop.github.io`) avec l'empreinte SHA-256 de la clé :
+`76:FC:B9:0F:30:B8:23:30:78:04:61:17:4F:AC:A2:4E:68:30:F2:14:79:7B:86:DC:D3:31:4F:79:AA:8F:5F:F6`
+et le package `io.github.starlyner_boop.suivitaches`.
+
+**Nouvelle version de l'APK :** augmenter `appVersionCode` dans `android/app/build.gradle`
+(objet `twaManifest`), lancer le workflow « Build APK Android », télécharger l'artefact puis le
+signer avec `zipalign` + `apksigner` et la clé locale `suivi-taches.keystore` (mot de passe dans
+`signature-apk.local.txt`). ⚠️ Conservez précieusement ces deux fichiers (non versionnés) : sans
+eux, impossible de mettre à jour l'appli installée.
+
+Les mises à jour du **site** (code React) arrivent automatiquement dans l'appli à chaque push
+sur `main`, sans réinstaller l'APK.
+
 ## Activer la synchronisation Google Agenda (une seule fois)
 
 1. https://console.cloud.google.com → créer un projet.
