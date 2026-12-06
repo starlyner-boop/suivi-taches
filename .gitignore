@@ -6,3 +6,4 @@ android/app/build
 android/.gradle
 *.keystore
 android/keystore.properties
+signature-apk.local.txt
