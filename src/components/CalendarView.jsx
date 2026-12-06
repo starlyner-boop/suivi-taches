@@ -23,12 +23,12 @@ function MonthCell({ day, inMonth, selected, tasks, onSelect, onOpen }) {
       ref={setNodeRef}
       onClick={() => onSelect(day)}
       className={`min-h-[64px] sm:min-h-[104px] land:min-h-[42px] land:p-0.5 p-1 sm:p-1.5 border-b border-r border-slate-100 cursor-pointer transition-colors
-        ${inMonth ? 'bg-white' : 'bg-slate-50/70'} ${isOver ? '!bg-indigo-50 ring-2 ring-inset ring-indigo-300' : ''} ${selected ? 'bg-indigo-50/60' : ''}`}
+        ${inMonth ? 'bg-surface' : 'bg-slate-50/70'} ${isOver ? '!bg-accent-50 ring-2 ring-inset ring-accent-300' : ''} ${selected ? 'bg-accent-50/60' : ''}`}
     >
       <div className="flex justify-center sm:justify-start land:justify-center mb-1 land:mb-0.5">
         <span
           className={`text-xs sm:text-sm h-6 w-6 sm:h-7 sm:w-7 flex items-center justify-center rounded-full font-medium
-            ${today ? 'bg-indigo-600 text-white' : selected ? 'ring-2 ring-indigo-500 text-indigo-700' : inMonth ? 'text-slate-700' : 'text-slate-300'}`}
+            ${today ? 'bg-accent-600 text-white' : selected ? 'ring-2 ring-accent-500 text-accent-700' : inMonth ? 'text-slate-700' : 'text-slate-300'}`}
         >
           {format(day, 'd')}
         </span>
@@ -55,16 +55,16 @@ function WeekDay({ day, tasks, onOpen, onToggle, onAdd }) {
   return (
     <div
       ref={setNodeRef}
-      className={`rounded-2xl p-2 md:min-h-[420px] land:min-h-0 land:min-w-[210px] land:w-[210px] land:shrink-0 land:snap-start land:max-h-[calc(100dvh-112px)] land:overflow-y-auto transition-colors ${isOver ? 'bg-indigo-50 ring-2 ring-indigo-300' : today ? 'bg-indigo-50/50' : 'bg-white'} border border-slate-200`}
+      className={`rounded-2xl p-2 md:min-h-[420px] land:min-h-0 land:min-w-[210px] land:w-[210px] land:shrink-0 land:snap-start land:max-h-[calc(100dvh-112px)] land:overflow-y-auto transition-colors ${isOver ? 'bg-accent-50 ring-2 ring-accent-300' : today ? 'bg-accent-50/50' : 'bg-surface'} border border-slate-200`}
     >
       <div className="flex items-center justify-between mb-2 px-1">
         <div className="flex items-baseline gap-1.5 md:flex-col md:gap-0">
-          <span className={`text-xs uppercase tracking-wide ${today ? 'text-indigo-600 font-semibold' : 'text-slate-500'}`}>
+          <span className={`text-xs uppercase tracking-wide ${today ? 'text-accent-600 font-semibold' : 'text-slate-500'}`}>
             {format(day, 'EEEE', { locale: fr })}
           </span>
-          <span className={`text-lg font-semibold ${today ? 'text-indigo-600' : 'text-slate-800'}`}>{format(day, 'd MMM', { locale: fr })}</span>
+          <span className={`text-lg font-semibold ${today ? 'text-accent-600' : 'text-slate-800'}`}>{format(day, 'd MMM', { locale: fr })}</span>
         </div>
-        <button onClick={() => onAdd(key(day))} className="p-1.5 rounded-full hover:bg-indigo-100 text-indigo-600" aria-label="Ajouter">
+        <button onClick={() => onAdd(key(day))} className="p-1.5 rounded-full hover:bg-accent-100 text-accent-600" aria-label="Ajouter">
           <Plus size={18} />
         </button>
       </div>
@@ -125,14 +125,14 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, s
     >
       <div className="flex items-center justify-between gap-2 mb-3 land:mb-2">
         <div className="flex items-center gap-1">
-          <button onClick={() => move(-1)} className="p-2 rounded-full hover:bg-white text-slate-600" aria-label="Précédent"><ChevronLeft size={20} /></button>
-          <button onClick={() => move(1)} className="p-2 rounded-full hover:bg-white text-slate-600" aria-label="Suivant"><ChevronRight size={20} /></button>
+          <button onClick={() => move(-1)} className="p-2 rounded-full hover:bg-surface text-slate-600" aria-label="Précédent"><ChevronLeft size={20} /></button>
+          <button onClick={() => move(1)} className="p-2 rounded-full hover:bg-surface text-slate-600" aria-label="Suivant"><ChevronRight size={20} /></button>
           <h2 className="text-base sm:text-xl font-semibold text-slate-900 capitalize ml-1 whitespace-nowrap">{title}</h2>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => { setCursor(new Date()); setSelected(new Date()) }}
-            className="hidden sm:block text-sm px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-700"
+            className="hidden sm:block text-sm px-3 py-1.5 rounded-full border border-slate-200 bg-surface hover:bg-slate-50 text-slate-700"
           >
             Aujourd’hui
           </button>
@@ -141,7 +141,7 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, s
               <button
                 key={m}
                 onClick={() => { setMode(m); setCursor(selected) }}
-                className={`flex items-center gap-1 text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-full transition ${mode === m ? 'bg-white shadow text-indigo-700 font-medium' : 'text-slate-600'}`}
+                className={`flex items-center gap-1 text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-full transition ${mode === m ? 'bg-surface shadow text-accent-700 font-medium' : 'text-slate-600'}`}
               >
                 <Icon size={14} /> <span className="hidden sm:inline">{label}</span>
               </button>
@@ -152,7 +152,7 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, s
 
       {mode === 'month' ? (
         <div className="land:grid land:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] land:gap-4 land:items-start">
-          <div className="rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div className="rounded-3xl overflow-hidden border border-slate-200 bg-surface shadow-sm">
             <div className="grid grid-cols-7 bg-slate-50 border-b border-slate-200">
               {WEEKDAYS.map((d) => <div key={d} className="text-[11px] sm:text-xs font-medium text-slate-500 text-center py-2">{d}</div>)}
             </div>
@@ -174,14 +174,14 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, s
           <div className="mt-4 land:mt-0 land:max-h-[calc(100dvh-112px)] land:overflow-y-auto land:pr-1">
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-semibold text-slate-800 capitalize">{format(selected, 'EEEE d MMMM', { locale: fr })}</h3>
-              <button onClick={() => onAdd(key(selected))} className="hidden md:flex land:flex items-center gap-1 text-sm text-indigo-600 font-medium px-3 py-1.5 rounded-full hover:bg-indigo-50">
+              <button onClick={() => onAdd(key(selected))} className="hidden md:flex land:flex items-center gap-1 text-sm text-accent-600 font-medium px-3 py-1.5 rounded-full hover:bg-accent-50">
                 <Plus size={16} /> Ajouter
               </button>
             </div>
             <div className="flex flex-col gap-2">
               {selectedTasks.map((t) => <TaskCard key={t.id} task={t} onOpen={onOpen} onToggle={onToggle} />)}
               {!selectedTasks.length && (
-                <p className="text-sm text-slate-400 text-center py-6 bg-white rounded-2xl border border-dashed border-slate-200">
+                <p className="text-sm text-slate-400 text-center py-6 bg-surface rounded-2xl border border-dashed border-slate-200">
                   Aucune tâche ce jour-là
                 </p>
               )}
@@ -201,7 +201,7 @@ export default function CalendarView({ tasks, onOpen, onAdd, onMove, onToggle, s
 
       <DragOverlay dropAnimation={null}>
         {dragging && (
-          <div className="px-3 py-2 rounded-xl bg-white shadow-xl border-l-4 text-sm font-medium text-slate-800 max-w-[220px] truncate" style={{ borderColor: categoryColor(dragging.category) }}>
+          <div className="px-3 py-2 rounded-xl bg-surface shadow-xl border-l-4 text-sm font-medium text-slate-800 max-w-[220px] truncate" style={{ borderColor: categoryColor(dragging.category) }}>
             {dragging.title}
           </div>
         )}

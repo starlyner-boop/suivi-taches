@@ -20,11 +20,11 @@ export default function TaskModal({ task, categories, onSave, onDelete, onClose 
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-sm" onClick={onClose}>
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-md land:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 land:p-4 safe-bottom max-h-[92vh] land:max-h-[96dvh] overflow-y-auto"
+        className="w-full sm:max-w-md land:max-w-xl bg-surface rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 land:p-4 safe-bottom max-h-[92vh] land:max-h-[96dvh] overflow-y-auto"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-slate-200 sm:hidden" />
         <div className="flex items-center justify-between mb-4">
@@ -39,7 +39,7 @@ export default function TaskModal({ task, categories, onSave, onDelete, onClose 
           value={form.title}
           onChange={set('title')}
           placeholder="Titre de la tâche"
-          className="w-full text-base px-4 py-3 rounded-2xl bg-slate-100 focus:bg-white focus:ring-2 focus:ring-indigo-500 outline-none mb-3"
+          className="w-full text-base px-4 py-3 rounded-2xl bg-slate-100 focus:bg-surface focus:ring-2 focus:ring-accent-500 outline-none mb-3"
           required
         />
 
@@ -71,7 +71,7 @@ export default function TaskModal({ task, categories, onSave, onDelete, onClose 
               type="button"
               key={c}
               onClick={() => setForm((f) => ({ ...f, category: c }))}
-              className={`shrink-0 text-xs px-3 py-1.5 rounded-full border transition ${form.category === c ? 'text-white border-transparent' : 'text-slate-600 border-slate-200 bg-white'}`}
+              className={`shrink-0 text-xs px-3 py-1.5 rounded-full border transition ${form.category === c ? 'text-white border-transparent' : 'text-slate-600 border-slate-200 bg-surface'}`}
               style={form.category === c ? { background: categoryColor(c) } : {}}
             >
               {c}
@@ -104,13 +104,13 @@ export default function TaskModal({ task, categories, onSave, onDelete, onClose 
             <button
               type="button"
               onClick={() => confirm('Supprimer cette tâche ?') && onDelete(task.id)}
-              className="p-3 rounded-2xl text-red-600 bg-red-50 hover:bg-red-100"
+              className="p-3 rounded-2xl text-red-600 bg-red-50 hover:bg-red-100 dark:text-red-400 dark:bg-red-500/15 dark:hover:bg-red-500/25"
               aria-label="Supprimer"
             >
               <Trash2 size={20} />
             </button>
           )}
-          <button type="submit" className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-lg shadow-indigo-600/20">
+          <button type="submit" className="flex-1 flex items-center justify-center gap-2 py-3 rounded-2xl bg-accent-600 hover:bg-accent-700 text-white font-semibold shadow-lg shadow-accent-600/20">
             <Save size={18} /> Enregistrer
           </button>
         </div>

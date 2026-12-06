@@ -1,7 +1,71 @@
-@import "tailwindcss";
+@import "tailwindcss" theme(static);
 
 /* Paysage sur téléphone / console portable (ex. Odin 2 : ~834×470) */
 @custom-variant land (@media (orientation: landscape) and (max-height: 600px));
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #ffffff;
+  --color-accent-50: var(--color-indigo-50);
+  --color-accent-100: var(--color-indigo-100);
+  --color-accent-200: var(--color-indigo-200);
+  --color-accent-300: var(--color-indigo-300);
+  --color-accent-400: var(--color-indigo-400);
+  --color-accent-500: var(--color-indigo-500);
+  --color-accent-600: var(--color-indigo-600);
+  --color-accent-700: var(--color-indigo-700);
+  --color-accent-800: var(--color-indigo-800);
+  --color-accent-900: var(--color-indigo-900);
+  --color-accent-950: var(--color-indigo-950);
+}
+
+/* Copies des gris d'origine (servent à inverser l'échelle en mode sombre) */
+:root {
+  --raw-slate-50: var(--color-slate-50);
+  --raw-slate-100: var(--color-slate-100);
+  --raw-slate-200: var(--color-slate-200);
+  --raw-slate-300: var(--color-slate-300);
+  --raw-slate-400: var(--color-slate-400);
+  --raw-slate-500: var(--color-slate-500);
+  --raw-slate-600: var(--color-slate-600);
+  --raw-slate-700: var(--color-slate-700);
+  --raw-slate-800: var(--color-slate-800);
+  --raw-slate-900: var(--color-slate-900);
+  --raw-slate-950: var(--color-slate-950);
+}
+
+/* Couleurs d'accent */
+body[data-accent="violet"] { --color-accent-50: var(--color-violet-50); --color-accent-100: var(--color-violet-100); --color-accent-200: var(--color-violet-200); --color-accent-300: var(--color-violet-300); --color-accent-400: var(--color-violet-400); --color-accent-500: var(--color-violet-500); --color-accent-600: var(--color-violet-600); --color-accent-700: var(--color-violet-700); --color-accent-800: var(--color-violet-800); --color-accent-900: var(--color-violet-900); --color-accent-950: var(--color-violet-950); }
+body[data-accent="blue"] { --color-accent-50: var(--color-blue-50); --color-accent-100: var(--color-blue-100); --color-accent-200: var(--color-blue-200); --color-accent-300: var(--color-blue-300); --color-accent-400: var(--color-blue-400); --color-accent-500: var(--color-blue-500); --color-accent-600: var(--color-blue-600); --color-accent-700: var(--color-blue-700); --color-accent-800: var(--color-blue-800); --color-accent-900: var(--color-blue-900); --color-accent-950: var(--color-blue-950); }
+body[data-accent="sky"] { --color-accent-50: var(--color-sky-50); --color-accent-100: var(--color-sky-100); --color-accent-200: var(--color-sky-200); --color-accent-300: var(--color-sky-300); --color-accent-400: var(--color-sky-400); --color-accent-500: var(--color-sky-500); --color-accent-600: var(--color-sky-600); --color-accent-700: var(--color-sky-700); --color-accent-800: var(--color-sky-800); --color-accent-900: var(--color-sky-900); --color-accent-950: var(--color-sky-950); }
+body[data-accent="teal"] { --color-accent-50: var(--color-teal-50); --color-accent-100: var(--color-teal-100); --color-accent-200: var(--color-teal-200); --color-accent-300: var(--color-teal-300); --color-accent-400: var(--color-teal-400); --color-accent-500: var(--color-teal-500); --color-accent-600: var(--color-teal-600); --color-accent-700: var(--color-teal-700); --color-accent-800: var(--color-teal-800); --color-accent-900: var(--color-teal-900); --color-accent-950: var(--color-teal-950); }
+body[data-accent="emerald"] { --color-accent-50: var(--color-emerald-50); --color-accent-100: var(--color-emerald-100); --color-accent-200: var(--color-emerald-200); --color-accent-300: var(--color-emerald-300); --color-accent-400: var(--color-emerald-400); --color-accent-500: var(--color-emerald-500); --color-accent-600: var(--color-emerald-600); --color-accent-700: var(--color-emerald-700); --color-accent-800: var(--color-emerald-800); --color-accent-900: var(--color-emerald-900); --color-accent-950: var(--color-emerald-950); }
+body[data-accent="rose"] { --color-accent-50: var(--color-rose-50); --color-accent-100: var(--color-rose-100); --color-accent-200: var(--color-rose-200); --color-accent-300: var(--color-rose-300); --color-accent-400: var(--color-rose-400); --color-accent-500: var(--color-rose-500); --color-accent-600: var(--color-rose-600); --color-accent-700: var(--color-rose-700); --color-accent-800: var(--color-rose-800); --color-accent-900: var(--color-rose-900); --color-accent-950: var(--color-rose-950); }
+body[data-accent="orange"] { --color-accent-50: var(--color-orange-50); --color-accent-100: var(--color-orange-100); --color-accent-200: var(--color-orange-200); --color-accent-300: var(--color-orange-300); --color-accent-400: var(--color-orange-400); --color-accent-500: var(--color-orange-500); --color-accent-600: var(--color-orange-600); --color-accent-700: var(--color-orange-700); --color-accent-800: var(--color-orange-800); --color-accent-900: var(--color-orange-900); --color-accent-950: var(--color-orange-950); }
+body[data-accent="slate"] { --color-accent-50: var(--color-slate-50); --color-accent-100: var(--color-slate-100); --color-accent-200: var(--color-slate-200); --color-accent-300: var(--color-slate-300); --color-accent-400: var(--color-slate-400); --color-accent-500: var(--color-slate-500); --color-accent-600: var(--color-slate-600); --color-accent-700: var(--color-slate-700); --color-accent-800: var(--color-slate-800); --color-accent-900: var(--color-slate-900); --color-accent-950: var(--color-slate-950); }
+
+/* Mode sombre : on inverse l'échelle des gris et on teinte les accents clairs */
+body.dark {
+  color-scheme: dark;
+  --color-surface: var(--raw-slate-900);
+  --color-slate-50: var(--raw-slate-950);
+  --color-slate-100: var(--raw-slate-800);
+  --color-slate-200: color-mix(in oklab, var(--raw-slate-800) 55%, var(--raw-slate-700));
+  --color-slate-300: var(--raw-slate-700);
+  --color-slate-400: var(--raw-slate-500);
+  --color-slate-500: var(--raw-slate-400);
+  --color-slate-600: var(--raw-slate-300);
+  --color-slate-700: var(--raw-slate-200);
+  --color-slate-800: var(--raw-slate-100);
+  --color-slate-900: var(--raw-slate-50);
+  --color-slate-950: var(--raw-slate-50);
+  --color-accent-50: color-mix(in oklab, var(--color-accent-500) 14%, var(--raw-slate-900));
+  --color-accent-100: color-mix(in oklab, var(--color-accent-500) 24%, var(--raw-slate-900));
+  --color-accent-200: color-mix(in oklab, var(--color-accent-500) 36%, var(--raw-slate-900));
+  --color-accent-700: color-mix(in oklab, var(--color-accent-400) 70%, white);
+}
+/* Accent « Ardoise » en sombre : on garde un gris clair lisible */
+body.dark[data-accent="slate"] { --color-accent-500: var(--raw-slate-400); --color-accent-600: var(--raw-slate-500); --color-accent-400: var(--raw-slate-300); --color-accent-300: var(--raw-slate-200); }
 
 html, body, #root { height: 100%; }
 body { overflow-x: hidden; }
@@ -9,7 +73,11 @@ body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: none;
+  color: var(--color-slate-900);
+  transition: background-color .2s ease;
 }
 .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+input::placeholder, textarea::placeholder { color: var(--color-slate-400); opacity: 1; }

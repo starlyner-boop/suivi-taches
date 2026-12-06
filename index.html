@@ -9,6 +9,14 @@
     <title>Suivi de tâches</title>
   </head>
   <body class="bg-slate-50">
+    <script>
+      try {
+        var s = (JSON.parse(localStorage.getItem('suivi-taches:v1')) || {}).settings || {};
+        var dark = s.theme === 'dark' || ((!s.theme || s.theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.body.classList.add('dark');
+        if (s.accent && s.accent !== 'indigo') document.body.dataset.accent = s.accent;
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

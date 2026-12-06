@@ -14,7 +14,7 @@ const PERIODS = [
 
 function Tile({ icon: Icon, label, value, sub, tone }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div className="bg-surface rounded-2xl border border-slate-200 p-4 shadow-sm">
       <div className="flex items-center gap-2 text-slate-500 text-xs font-medium mb-1">
         <Icon size={16} className={tone} /> {label}
       </div>
@@ -26,7 +26,7 @@ function Tile({ icon: Icon, label, value, sub, tone }) {
 
 function Card({ title, children, action }) {
   return (
-    <section className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+    <section className="bg-surface rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
       <div className="flex items-center justify-between mb-3 gap-2">
         <h3 className="font-semibold text-slate-800">{title}</h3>
         {action}
@@ -40,7 +40,7 @@ const TooltipBox = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null
   const total = payload.reduce((s, p) => s + (p.value || 0), 0)
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-slate-200 px-3 py-2 text-xs">
+    <div className="bg-surface rounded-xl shadow-lg border border-slate-200 px-3 py-2 text-xs">
       {label && <p className="font-semibold text-slate-800 mb-1 capitalize">{label}</p>}
       {payload.map((p) => (
         <p key={p.name} className="flex items-center gap-2 text-slate-600">
@@ -61,7 +61,18 @@ const StatusLegend = () => (
   </div>
 )
 
-export default function Reports({ tasks }) {
+/** Couleurs du thème courant, lues depuis les variables CSS (pour les graphiques SVG). */
+function useThemeColors(themeKey) {
+  return useMemo(() => {
+    const cs = getComputedStyle(document.body)
+    const v = (n) => cs.getPropertyValue(n).trim()
+    return { surface: v('--color-surface'), grid: v('--color-slate-100'), tick: v('--color-slate-500'), label: v('--color-slate-700'), cursor: v('--color-slate-100') }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [themeKey])
+}
+
+export default function Reports({ tasks, themeKey }) {
+  const C = useThemeColors(themeKey)
   const [period, setPeriod] = useState('all')
   const [granularity, setGranularity] = useState('week')
   const [showTable, setShowTable] = useState(false)
@@ -116,7 +127,7 @@ export default function Reports({ tasks }) {
   const Seg = ({ value, set, options }) => (
     <div className="flex bg-slate-100 rounded-full p-0.5">
       {options.map(([id, label]) => (
-        <button key={id} onClick={() => set(id)} className={`text-xs px-3 py-1 rounded-full transition ${value === id ? 'bg-white shadow text-indigo-700 font-medium' : 'text-slate-600'}`}>
+        <button key={id} onClick={() => set(id)} className={`text-xs px-3 py-1 rounded-full transition ${value === id ? 'bg-surface shadow text-accent-700 font-medium' : 'text-slate-600'}`}>
           {label}
         </button>
       ))}
@@ -125,7 +136,7 @@ export default function Reports({ tasks }) {
 
   const statusBars = (radiusTop) =>
     STATUSES.map((s, i) => (
-      <Bar isAnimationActive={false} key={s.id} dataKey={s.id} name={s.label} stackId="a" fill={s.color} stroke="#fff" strokeWidth={2}
+      <Bar isAnimationActive={false} key={s.id} dataKey={s.id} name={s.label} stackId="a" fill={s.color} stroke={C.surface} strokeWidth={2}
         radius={i === STATUSES.length - 1 ? radiusTop : [0, 0, 0, 0]} maxBarSize={36} />
     ))
 
@@ -137,14 +148,14 @@ export default function Reports({ tasks }) {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 land:grid-cols-4 gap-3">
-        <Tile icon={ListTodo} label="Tâches" value={total} tone="text-indigo-500" />
+        <Tile icon={ListTodo} label="Tâches" value={total} tone="text-accent-500" />
         <Tile icon={CheckCircle2} label="Taux d’achèvement" value={`${rate} %`} sub={`${counts.done} traitée(s)`} tone="text-emerald-600" />
         <Tile icon={CircleDot} label="En cours" value={counts.doing} tone="text-amber-600" />
         <Tile icon={Circle} label="Non traitées" value={counts.todo} tone="text-indigo-500" />
       </div>
 
       {!total ? (
-        <p className="text-center text-slate-400 py-16 bg-white rounded-3xl border border-dashed border-slate-200">
+        <p className="text-center text-slate-400 py-16 bg-surface rounded-3xl border border-dashed border-slate-200">
           Aucune tâche sur cette période. Ajoutez-en depuis le calendrier !
         </p>
       ) : (
@@ -154,7 +165,7 @@ export default function Reports({ tasks }) {
               <div className="relative h-52 w-52 land:h-32 land:w-32 shrink-0">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
-                    <Pie isAnimationActive={false} data={pieData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke="#fff" strokeWidth={2} cornerRadius={4}>
+                    <Pie isAnimationActive={false} data={pieData} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="100%" paddingAngle={2} stroke={C.surface} strokeWidth={2} cornerRadius={4}>
                       {pieData.map((d) => <Cell key={d.name} fill={d.fill} />)}
                     </Pie>
                     <Tooltip content={<TooltipBox />} />
@@ -182,10 +193,10 @@ export default function Reports({ tasks }) {
             <div style={{ height: Math.max(180, byCategory.length * 40 + 50) }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byCategory} layout="vertical" margin={{ left: 0, right: 12 }}>
-                  <CartesianGrid horizontal={false} stroke="#f1f5f9" />
-                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                  <YAxis type="category" dataKey="name" width={92} tick={{ fontSize: 12, fill: '#334155' }} axisLine={false} tickLine={false} />
-                  <Tooltip content={<TooltipBox />} cursor={{ fill: '#f1f5f9' }} />
+                  <CartesianGrid horizontal={false} stroke={C.grid} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: C.tick }} axisLine={false} tickLine={false} />
+                  <YAxis type="category" dataKey="name" width={92} tick={{ fontSize: 12, fill: C.label }} axisLine={false} tickLine={false} />
+                  <Tooltip content={<TooltipBox />} cursor={{ fill: C.cursor }} />
                   {statusBars([0, 4, 4, 0])}
                 </BarChart>
               </ResponsiveContainer>
@@ -232,10 +243,10 @@ export default function Reports({ tasks }) {
             <div className="h-64 land:h-52">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={evolution} margin={{ left: -20, right: 4 }}>
-                  <CartesianGrid vertical={false} stroke="#f1f5f9" />
-                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} interval={0} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} axisLine={false} tickLine={false} />
-                  <Tooltip content={<TooltipBox />} cursor={{ fill: '#f1f5f9' }} />
+                  <CartesianGrid vertical={false} stroke={C.grid} />
+                  <XAxis dataKey="label" tick={{ fontSize: 11, fill: C.tick }} axisLine={false} tickLine={false} interval={0} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: C.tick }} axisLine={false} tickLine={false} />
+                  <Tooltip content={<TooltipBox />} cursor={{ fill: C.cursor }} />
                   {statusBars([4, 4, 0, 0])}
                 </BarChart>
               </ResponsiveContainer>

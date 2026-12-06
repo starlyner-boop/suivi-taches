@@ -36,7 +36,7 @@ export function TaskCard({ task, onOpen, onToggle, draggable = true }) {
   return (
     <div
       ref={setNodeRef}
-      className={`flex items-center gap-2 bg-white rounded-xl border border-slate-200 pl-1 pr-2 py-2 shadow-sm ${isDragging ? 'opacity-30' : ''}`}
+      className={`flex items-center gap-2 bg-surface rounded-xl border border-slate-200 pl-1 pr-2 py-2 shadow-sm ${isDragging ? 'opacity-30' : ''}`}
       style={{ borderLeft: `4px solid ${color}` }}
     >
       {draggable && (
